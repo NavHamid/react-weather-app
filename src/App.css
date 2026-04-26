@@ -1,0 +1,123 @@
+#root {
+  min-height: 100vh;
+}
+
+.weather-shell {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2.2rem 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.weather-shell::before,
+.weather-shell::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(2px);
+  z-index: 0;
+}
+
+.weather-shell::before {
+  width: 340px;
+  height: 340px;
+  left: -80px;
+  top: -100px;
+  background: radial-gradient(
+    circle at 30% 30%,
+    #fef08a,
+    #f59e0b 65%,
+    transparent 70%
+  );
+  opacity: 0.65;
+}
+
+.weather-shell::after {
+  width: 380px;
+  height: 380px;
+  right: -120px;
+  bottom: -130px;
+  background: radial-gradient(
+    circle at 70% 40%,
+    #7dd3fc,
+    #3b82f6 60%,
+    transparent 70%
+  );
+  opacity: 0.48;
+}
+
+.weather-panel {
+  width: min(680px, 100%);
+  position: relative;
+  z-index: 1;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+  padding: 1.2rem 1.2rem 1.4rem;
+  animation: panelRise 650ms ease-out both;
+}
+
+.weather-header {
+  text-align: left;
+  margin-bottom: 1.25rem;
+  padding: 0.35rem 0.5rem;
+}
+
+.weather-eyebrow {
+  display: inline-block;
+  margin: 0;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  color: #075985;
+  background: rgba(224, 242, 254, 0.9);
+}
+
+.weather-title {
+  margin: 0.9rem 0 0.35rem;
+  font-family: 'Sora', sans-serif;
+  font-size: clamp(1.6rem, 3vw, 2.35rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #0b1324;
+}
+
+.weather-subtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+@keyframes panelRise {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 640px) {
+  .weather-shell {
+    padding: 1rem 0.75rem;
+  }
+
+  .weather-panel {
+    border-radius: 22px;
+    padding: 0.9rem;
+  }
+
+  .weather-header {
+    margin-bottom: 0.8rem;
+  }
+}
